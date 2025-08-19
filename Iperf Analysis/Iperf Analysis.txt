@@ -1,0 +1,13 @@
+For Client:
+
+iperf3 -c 192.168.0.104 -B 192.168.0.106 -p 5201 -u -b 20M -t 0 --logfile iperf1.log
+iperf3 -c 192.168.0.104 -B 192.168.0.107 -p 5202 -u -b 10M -t 0 --logfile iperf2.log
+192.168.0.104 --> Server ip
+192.168.0.106,192.168.0.107 -->Client ip
+Send Max rate data:
+iperf3 -c 192.168.0.104 -B 192.168.0.107 -p 5201 -u -b 0 -t 0 --logfile iperf_24G.log
+
+For Server:
+
+iperf3 -s -p 5201
+iperf3 -s -p 5202
